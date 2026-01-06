@@ -50,7 +50,7 @@ public class CommandHandler {
                     ).then(Commands.literal("setSize")
                             .requires(permsPred).then(Commands.argument("size", IntegerArgumentType.integer(0)).executes(ctx -> {
                                 int size = IntegerArgumentType.getInteger(ctx, "size");
-                                plugin.getPluginConfig().setBorderRadius(size);
+                                plugin.getPluginConfig().setborderSize(size);
                                 ctx.getSource().getSender().sendMessage(Component.text("Success!"));
                                 return Command.SINGLE_SUCCESS;
                             }))
@@ -60,7 +60,7 @@ public class CommandHandler {
                                         int size = IntegerArgumentType.getInteger(ctx, "size");
                                         var position = ctx.getArgument("center", BlockPositionResolver.class).resolve(ctx.getSource());
                                         plugin.getPluginConfig().setBorderCenter(position.toVector());
-                                        plugin.getPluginConfig().setBorderRadius(size);
+                                        plugin.getPluginConfig().setborderSize(size);
                                         ctx.getSource().getSender().sendMessage(Component.text("Success!"));
                                         return Command.SINGLE_SUCCESS;
                                     })))
@@ -118,7 +118,7 @@ public class CommandHandler {
         PluginConfig config = plugin.getPluginConfig();
         String sb = "schedulingEnabled: " + config.isSchedulingEnabled() + '\n' +
                 "borderCenter: " + config.getBorderCenter() + '\n' +
-                "borderRadius: " + config.getBorderRadius() + '\n' +
+                "borderSize: " + config.getborderSize() + '\n' +
                 "nextExtension: " + config.getNextExtension() + '\n' +
                 "delay: " + config.getDelay() + '\n' +
                 "borderDiff: " + config.getBorderDiff() + '\n' +

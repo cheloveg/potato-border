@@ -13,7 +13,7 @@ public class PluginConfig {
     private boolean schedulingEnabled;
     private Vector borderCenter;
     // :NOTE: is it really radius or diameter?
-    private int borderRadius;
+    private int borderSize;
     private long nextExtension;
     private long delay;
     private int borderDiff; // ..erence? idk
@@ -29,7 +29,7 @@ public class PluginConfig {
     private void load() {
         schedulingEnabled = config.getBoolean("schedulingEnabled");
         borderCenter = config.getVector("borderCenter");
-        borderRadius = config.getInt("borderRadius");
+        borderSize = config.getInt("borderSize");
         if(schedulingEnabled) {
             nextExtension = config.getLong("nextExtension");
             delay = config.getLong("delay");
@@ -52,8 +52,8 @@ public class PluginConfig {
         return borderCenter;
     }
 
-    public int getBorderRadius() {
-        return borderRadius;
+    public int getborderSize() {
+        return borderSize;
     }
 
     public long getNextExtension() {
@@ -76,14 +76,14 @@ public class PluginConfig {
         return extendingDuration;
     }
 
-    public void setBorderRadius(int borderRadius) {
-        this.borderRadius = borderRadius;
-        config.set("borderRadius", borderRadius);
+    public void setborderSize(int borderSize) {
+        this.borderSize = borderSize;
+        config.set("borderSize", borderSize);
 //        save();
     }
 
     public void extendBorder(){
-        setBorderRadius(borderRadius + borderDiff);
+        setborderSize(borderSize + borderDiff);
 //        save();
     }
 

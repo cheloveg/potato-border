@@ -60,7 +60,7 @@ public final class PotatoBorder extends JavaPlugin {
     /* package-private */ void updateBorder() {
         for (World world : getServer().getWorlds()) {
             world.getWorldBorder().setCenter(config.getBorderCenter().toLocation(world));
-            world.getWorldBorder().changeSize(config.getBorderRadius(), config.getExtendingDuration());
+            world.getWorldBorder().changeSize(config.getborderSize(), config.getExtendingDuration());
         }
     }
 
