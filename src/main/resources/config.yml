@@ -1,0 +1,9 @@
+schedulingEnabled: false
+borderCenter:
+  ==: org.bukkit.util.Vector
+  x: 0.0
+  y: 0.0
+  z: 0.0
+borderRadius: 30000000
+tzOffset: 3
+extendingDuration: 20

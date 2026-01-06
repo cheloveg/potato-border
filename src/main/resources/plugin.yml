@@ -1,0 +1,4 @@
+name: potato-border
+version: '1.0'
+main: chl.vg.potatoborder.PotatoBorder
+api-version: '1.21'
